@@ -26,6 +26,8 @@ cd ..
 sudo tee /etc/mkinitcpio.conf.d/custom-hooks.conf <<EOF >/dev/null
 HOOKS=(base systemd plymouth autodetect microcode modconf kms keyboard keymap sd-vconsole block filesystems fsck)
 EOF
+sudo rm -rf /etc/mkinitcpio.d/
+sudo cp -r $(dirname "$0")/boot/mkinitcpio.d/ /etc/
 sudo cp -r $(dirname "$0")/boot/hyprland-mac-style/ /usr/share/plymouth/themes/
 sudo plymouth-set-default-theme -R hyprland-mac-style 
 sudo mkinitcpio -p linux -c custom-hooks.conf
