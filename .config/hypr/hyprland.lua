@@ -5,6 +5,7 @@ hl.monitor({
 	mode = "1920x1080@165",
 	position = "auto",
 	scale = 1,
+	mirror = "eDP-1"
 })
 
 hl.monitor({
@@ -220,6 +221,13 @@ hl.device({
 	name = "epic-mouse-v1",
 	sensitivity = -0.5,
 })
+
+---------------------
+------ GESTURES -----
+---------------------
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 2, direction = "pinch", action = "cursor_zoom", zoom_level = 1, mode = "live" })
 
 ---------------------
 ---- KEYBINDINGS ----
